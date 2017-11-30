@@ -82,6 +82,65 @@ Scenario: Import valid daily file with 1 account and valid transactions
 	And it will transform the message from BAICSV to BAIXML
 	And it will transform the message from BAIXMl to Reconcilation
 	And it will transform the message from Reconciliation to Canonical
-	And it will call the Bank Statement business connector service
-	And it will move the file from in-progress to archived folder 
+
+### Sample test code
+
+```
+[Given(@"the folder location is empty")]
+        public void GivenTheFolderLocationIsEmpty(Table table)
+        {
+            var connection = ConfigurationManager.ConnectionStrings["StorageConnectionString"].ConnectionString;
+            var storageHelper = new Utilities.AzureFileShareHelper(connection);
+
+            foreach(var row in table.Rows)
+            {
+                var folderName = row[0];
+                storageHelper.ClearFolder(folderName, "bankstatement");
+            }
+        }
+
+        [Given(@"the logic app is enabled")]
+        public void GivenTheLogicAppIsEnabled()
+        {
+            var enabled = LogicAppManager.CheckIfLogicAppIsEnabled("resourcegroup","logicappname");
+            Assert.AreEqual(true, enabled);
+        }
+        
+        [When(@"a BAI file is copied to the download folder")]
+        public void WhenABAIFileIsCopiedToTheDownloadFolder()
+        {
+            var connection = ConfigurationManager.ConnectionStrings["StorageConnectionString"].ConnectionString;
+            var storageHelper = new Utilities.AzureFileShareHelper(connection);
+
+            storageHelper.CopyFile(@"filepath", "bankstatement", "download", "TestFile.txt");
+        }
+
+        [When(@"a trigger message is sent to the logic app - BankStatementSourceCS")]
+        public async Task WhenATriggerMessageIsSentToTheLogicApp_BankStatementSourceCS()
+        {
+            var status = await LogicAppManager.ExecuteLogicApp(LogicAppManager.TriggerType.Http, "manual", new StringContent(""));
+            Assert.AreEqual(System.Net.HttpStatusCode.Accepted.ToString(), status);
+        }
+
+
+        [Then(@"the logic will receive the message")]
+        public void ThenTheLogicWillReceiveTheMessage()
+        {
+            Assert.IsNotNull(LogicAppManager.RunId);
+        }
+        
+        [Then(@"it will list all the files in the download folder")]
+        public async Task ThenItWillListAllTheFilesInTheDownloadFolder()
+        {
+            var result = await LogicAppManager.CheckLogicAppAction("List_files");
+            Assert.AreEqual("Succeeded", result); 
+        }
+
+        [Then(@"it will get the file content")]
+        public async Task ThenItWillGetTheFileContent()
+        {
+            var result = await LogicAppManager.CheckLogicAppAction("Get_file_content");
+            Assert.AreEqual("Succeeded", result);
+        }
+
 ``` 
