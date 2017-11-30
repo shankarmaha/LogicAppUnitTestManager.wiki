@@ -86,7 +86,7 @@ Scenario: Import valid daily file with 1 account and valid transactions
 ### Sample test code
 
 ```
-[Given(@"the folder location is empty")]
+        [Given(@"the folder location is empty")]
         public void GivenTheFolderLocationIsEmpty(Table table)
         {
             var connection = ConfigurationManager.ConnectionStrings["StorageConnectionString"].ConnectionString;
