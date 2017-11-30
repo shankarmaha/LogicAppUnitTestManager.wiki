@@ -1,4 +1,4 @@
-# Logic App Test manager
+# **Logic App Test manager**
 
 Add the below app settings to your C# test project app.config. Replace the xx with the correct values from your azure subscription. 
 ```
