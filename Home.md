@@ -82,6 +82,7 @@ Scenario: Import valid daily file with 1 account and valid transactions
 	And it will transform the message from BAICSV to BAIXML
 	And it will transform the message from BAIXMl to Reconcilation
 	And it will transform the message from Reconciliation to Canonical
+```
 
 ### Sample test code
 
@@ -144,3 +145,7 @@ Scenario: Import valid daily file with 1 account and valid transactions
         }
 
 ``` 
+### Next Steps
+
+I believe this is just enough for doing very basic unit testing for your logic apps. However, I think the framework could be extended to include lot of other features. If you have any comments please write to me shankar.sekar@gmail.com
+
