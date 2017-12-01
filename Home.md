@@ -5,7 +5,7 @@ Every developer has the best intention to test their code before they release. M
 ## How to use
 
 You have two options
-1. Clone this github project. Build it and add it as a reference in your C# unit test project
+1. Clone/Fork this github project. Build it and add it as a reference in your C# unit test project
 2. I have packaged this project as a nuget package. You can download from nuget. PackageName: LogicAppUnitTestManager.TestFramework
 
 ### Add settings in the app.confile file
